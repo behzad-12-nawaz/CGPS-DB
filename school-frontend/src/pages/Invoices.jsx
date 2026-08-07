@@ -311,15 +311,15 @@ export default function Invoices() {
                     <button onClick={() => handleOverdueClick(inv)}
                       className="text-xs px-2.5 py-1 bg-red-50 hover:bg-red-100 text-red-500 rounded-lg transition-colors border border-red-200/60 font-medium">
                       Overdue
-                    </Button>
+                    </button>
                   )}
                   <button onClick={() => handleDeleteClick(inv)}
                     className="p-1.5 hover:bg-red-50 rounded-lg transition-colors text-gray-400 hover:text-red-500" title="Delete">
                     <Trash2 size={14} />
                   </button>
                 </div>
-              </TableCell>
-            </TableRow>
+              </td>
+            </tr>
           ))}
         </Table>
       )}

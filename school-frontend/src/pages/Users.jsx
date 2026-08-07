@@ -16,7 +16,7 @@ const ROLE_OPTIONS = [
 ]
 
 export default function Users() {
-  const { user } = useAuth()
+
   const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
@@ -172,19 +172,19 @@ export default function Users() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-7 w-7 text-muted-foreground hover:text-foreground"
+
                       onClick={() => handleRoleToggle(u)}
-                      className="p-1 hover:bg-gray-100 rounded-lg transition-colors text-gray-400 hover:text-gray-600"
+                      className="h-7 w-7 text-muted-foreground hover:text-foreground p-1 hover:bg-gray-100 rounded-lg transition-colors text-gray-400 hover:text-gray-600"
                       title={`Switch to ${u.role === 'admin' ? 'staff' : 'admin'}`}
                     >
                       <ShieldOff size={12} />
                     </Button>
                   </div>
-                </TableCell>
-                <TableCell>
+                </td>
+                <td>
                   <Badge variant="outline" className={u.is_active ? STATUS_STYLES.active : STATUS_STYLES.inactive}>
                     {u.is_active ? 'Active' : 'Inactive'}
-                  </span>
+                  </Badge>
                 </td>
                 <td className="td text-xs text-gray-400">
                   {new Date(u.created_at).toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' })}

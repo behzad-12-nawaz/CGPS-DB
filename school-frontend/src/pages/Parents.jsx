@@ -163,7 +163,6 @@ export default function Parents() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8"
                     onClick={async () => {
                       setSelected(p)
                       try {
@@ -172,11 +171,11 @@ export default function Parents() {
                       } catch { setLinkedStudents([]) }
                       setDetailOpen(true)
                     }}
-                    className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors text-gray-400 hover:text-gray-600"
+                    className="h-8 w-8p-1.5 hover:bg-gray-100 rounded-lg transition-colors text-gray-400 hover:text-gray-600"
                     title="View details"
                   >
                     <Eye size={14} />
-                  </button>
+                  </Button>
                   <button
                     onClick={() => { setSelected(p); setEditForm({ guardian_name: p.guardian_name, contact_no: p.contact_no, whatsapp_no: p.whatsapp_no || '', address: p.address || '' }); setEditOpen(true) }}
                     className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors text-gray-400 hover:text-gray-600"
@@ -192,8 +191,8 @@ export default function Parents() {
                     <Trash2 size={14} />
                   </button>
                 </div>
-              </TableCell>
-            </TableRow>
+              </td>
+            </tr>
           ))}
         </Table>
       )}

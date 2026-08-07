@@ -217,13 +217,15 @@ export default function Teachers() {
                     className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors text-gray-400 hover:text-gray-600" title="View">
                     <Eye size={14} />
                   </button>
-                  <button onClick={() => { setSelected(t); setEditForm({
-                    first_name: t.first_name, last_name: t.last_name,
-                    email: t.email || '', phone: t.phone,
-                    subject: t.subject || '', qualification: t.qualification || '',
-                    salary: t.salary ? String(t.salary) : '',
-                    address: t.address || '', status: t.status
-                  }); setEditOpen(true) }}
+                  <button onClick={() => {
+                    setSelected(t); setEditForm({
+                      first_name: t.first_name, last_name: t.last_name,
+                      email: t.email || '', phone: t.phone,
+                      subject: t.subject || '', qualification: t.qualification || '',
+                      salary: t.salary ? String(t.salary) : '',
+                      address: t.address || '', status: t.status
+                    }); setEditOpen(true)
+                  }}
                     className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors text-gray-400 hover:text-gray-600" title="Edit">
                     <Edit2 size={14} />
                   </button>
@@ -232,8 +234,8 @@ export default function Teachers() {
                     <Trash2 size={14} />
                   </button>
                 </div>
-              </TableCell>
-            </TableRow>
+              </td>
+            </tr>
           ))}
         </Table>
       )}

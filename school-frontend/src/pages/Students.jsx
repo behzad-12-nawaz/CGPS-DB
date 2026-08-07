@@ -13,7 +13,7 @@ import { Badge } from '../components/ui/badge'
 import { TableRow, TableCell } from '../components/ui/table'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select'
 
-const CLASSES = ['Nursery','KG','1','2','3','4','5','6','7','8','9','10']
+const CLASSES = ['Nursery', 'KG', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
 
 const formatCNIC = (value) => {
   const digits = value.replace(/\D/g, '').slice(0, 13)
@@ -271,8 +271,8 @@ export default function Students() {
                     <Trash2 size={14} />
                   </button>
                 </div>
-              </TableCell>
-            </TableRow>
+              </td>
+            </tr>
           ))}
         </Table>
       )}

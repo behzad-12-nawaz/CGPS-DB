@@ -3,6 +3,7 @@ import { useState } from 'react'
 import toast from 'react-hot-toast'
 import { usersApi } from '../api'
 import { useAuth } from '../contexts/AuthContext'
+import { Badge } from './ui/badge'
 
 export function Spinner({ size = 20, className = '' }) {
   return <Loader2 size={size} className={`animate-spin text-teal-500 ${className}`} />
@@ -49,7 +50,7 @@ export function Modal({ open, onClose, title, children, maxWidth = 'max-w-lg' })
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <h3 className="font-semibold text-gray-800">{title}</h3>
           <button onClick={onClose}
-                  className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors">
+            className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors">
             <X size={18} />
           </button>
         </div>
@@ -84,11 +85,10 @@ export function StatCard({ label, value, icon: Icon, color = 'brand', trend }) {
           <Icon size={20} className="text-teal-600" />
         </div>
         {trend && (
-          <span className={`text-xs font-semibold px-2 py-0.5 rounded-lg ${
-            trend.startsWith('+')
-              ? 'text-emerald-600 bg-emerald-50'
-              : 'text-red-500 bg-red-50'
-          }`}>
+          <span className={`text-xs font-semibold px-2 py-0.5 rounded-lg ${trend.startsWith('+')
+            ? 'text-emerald-600 bg-emerald-50'
+            : 'text-red-500 bg-red-50'
+            }`}>
             {trend}
           </span>
         )}
@@ -123,9 +123,22 @@ export function Select({ children, ...props }) {
   )
 }
 
+export const STATUS_STYLES = {
+  active: 'bg-primary/15 text-primary border-primary/30',
+  inactive: 'bg-muted text-muted-foreground border-border',
+  paid: 'bg-primary/15 text-primary border-primary/30',
+  unpaid: 'bg-secondary text-secondary-foreground border-border',
+  pending: 'bg-secondary text-secondary-foreground border-border',
+  overdue: 'bg-destructive/15 text-destructive border-destructive/30',
+  cancelled: 'bg-muted text-muted-foreground border-border',
+  partial: 'bg-secondary text-secondary-foreground border-border',
+}
+
 export function StatusBadge({ status }) {
+  const normalized = (status || '').toLowerCase()
+  const styleClass = STATUS_STYLES[normalized] || 'bg-muted text-muted-foreground border-border'
   return (
-    <span className={map[status] || 'badge bg-gray-100 text-gray-500'}>
+    <Badge variant="outline" className={styleClass}>
       {status}
     </Badge>
   )
@@ -155,10 +168,10 @@ export function Table({ headers, children, empty }) {
                   {h}
                 </TableHead>
               ))}
-            </TableRow>
-          </TableHeader>
+            </tr>
+          </thead>
           <TableBody>{children}</TableBody>
-        </STable>
+        </table>
         {empty}
       </div>
     </div>
@@ -208,7 +221,7 @@ export function Pagination({ skip, limit, totalItemsInCurrentPage, onNext, onPre
           />
         </PaginationItem>
       </PaginationContent>
-    </SPagination>
+    </div>
   )
 }
 
@@ -260,7 +273,7 @@ export function UserCard() {
         >
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-                 style={{ background: 'linear-gradient(135deg, #14b8a6, #0d9488)' }}>
+              style={{ background: 'linear-gradient(135deg, #14b8a6, #0d9488)' }}>
               <span className="text-[11px] font-bold text-white">{userInitials}</span>
             </div>
             <div className="min-w-0 flex-1">
@@ -297,7 +310,7 @@ export function UserCard() {
           >
             <div className="px-5 pt-5 pb-4 text-center" style={{ background: 'linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%)' }}>
               <div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-md mx-auto mb-3"
-                   style={{ background: 'linear-gradient(135deg, #0d9488, #14b8a6)' }}>
+                style={{ background: 'linear-gradient(135deg, #0d9488, #14b8a6)' }}>
                 <span className="text-lg font-bold text-white">{userInitials}</span>
               </div>
               <p className="text-[13px] font-bold text-gray-800">{user?.full_name || '—'}</p>
@@ -338,7 +351,7 @@ export function UserCard() {
         <div className="space-y-4">
           <div className="flex items-center gap-3 px-4 py-3 bg-gray-50 rounded-xl mb-2">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-                 style={{ background: 'linear-gradient(135deg, #0d9488, #14b8a6)' }}>
+              style={{ background: 'linear-gradient(135deg, #0d9488, #14b8a6)' }}>
               <span className="text-xs font-bold text-white">{userInitials}</span>
             </div>
             <div>

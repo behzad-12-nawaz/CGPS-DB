@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { GraduationCap, Eye, EyeOff, Loader2 } from 'lucide-react'
+import { GraduationCap, Eye, EyeOff, Loader2, AlertCircle } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAuth } from '../contexts/AuthContext'
 import ThemeToggle from '../components/ThemeToggle'
@@ -41,13 +41,13 @@ export default function Login() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden"
-         style={{ background: '#e8ecf1' }}>
+      style={{ background: '#e8ecf1' }}>
       {/* Decorative background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full blur-3xl"
-             style={{ background: 'rgba(20, 184, 166, 0.08)' }} />
+          style={{ background: 'rgba(20, 184, 166, 0.08)' }} />
         <div className="absolute -bottom-40 -left-40 w-96 h-96 rounded-full blur-3xl"
-             style={{ background: 'rgba(13, 148, 136, 0.06)' }} />
+          style={{ background: 'rgba(13, 148, 136, 0.06)' }} />
       </div>
 
       {/* Login card */}
@@ -55,7 +55,7 @@ export default function Login() {
         {/* Logo */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl shadow-lg mb-4"
-               style={{ background: 'linear-gradient(135deg, #0d9488, #14b8a6)' }}>
+            style={{ background: 'linear-gradient(135deg, #0d9488, #14b8a6)' }}>
             <GraduationCap size={32} className="text-white" />
           </div>
           <h1 className="text-2xl font-bold text-gray-800">School Management</h1>
@@ -86,16 +86,16 @@ export default function Login() {
               />
             </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="username">Username</Label>
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <div className="relative">
                 <Input
-                  id="username"
-                  type="text"
-                  placeholder="Enter your username"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  autoComplete="username"
-                  autoFocus
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
                   disabled={loading}
                 />
                 <button
@@ -107,6 +107,7 @@ export default function Login() {
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
+            </div>
 
             <button
               type="submit"
